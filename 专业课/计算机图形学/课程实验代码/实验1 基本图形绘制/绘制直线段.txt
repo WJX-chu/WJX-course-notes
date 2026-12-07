@@ -1,0 +1,32 @@
+	//自定坐标系
+	CRect rect;
+	GetClientRect(rect);
+	pDC->SetMapMode(MM_ANISOTROPIC);//建立新映射模式
+	pDC->SetWindowExt(rect.Width(), rect.Height());//设置窗口范围
+	pDC->SetViewportExt(rect.Width(), -rect.Height());//设置视区范围
+	pDC->SetViewportOrg(rect.Width() / 2, rect.Height() / 2);//设置原点
+	rect.OffsetRect(-rect.Width() / 2, -rect.Height() / 2);//将视区移至客户区中央
+	
+	srand((unsigned)time(NULL));//初始化随机数种子
+	int r = 20, n = 15;//r点间距 n点数量（循环限制条件）
+	CPoint A[15], B[15];//在X轴（A）、Y轴（B）上各定义15个点
+	CPen pen;
+	//设置画笔为直线、宽度1-5个像素，颜色随机
+	pen.CreatePen(0, rand() % 4 + 1, RGB(rand() % 255, rand() % 255, rand() % 255));
+	for (int i = 0; i < n; i++)//为点添加坐标
+	{
+		A[i].x = i * r;
+		A[i].y = 0;
+		B[i].x = 0;
+		B[i].y = i * r;
+	}
+	//最终图形可视为由多个有规律的菱形构成
+	for (int i = 0; i < n; i++)
+	{
+		pDC->SelectObject(&pen);//选择设置的画笔
+		pDC->MoveTo(A[i]);//起始点：菱形右侧点
+		pDC->LineTo(B[n - i]);//连接上侧点
+		pDC->LineTo(-A[i]);//连接左侧点
+		pDC->LineTo(-B[n - i]);//连接下侧点
+		pDC->LineTo(A[i]);//返回右侧点
+	}

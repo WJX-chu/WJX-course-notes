@@ -1,0 +1,46 @@
+	//自定坐标系
+	CRect rect;
+	GetClientRect(&rect);
+	pDC->SetMapMode(MM_ANISOTROPIC);//建立新映射模式
+	pDC->SetWindowExt(rect.Width(), rect.Height());//设置窗口范围
+	pDC->SetViewportExt(rect.Width(), -rect.Height());//设置视区范围
+	pDC->SetViewportOrg(rect.Width() / 2, rect.Height() / 2);//设置原点
+	rect.OffsetRect(-rect.Width() / 2, -rect.Height() / 2);//将视区移至客户区中央
+
+	CPen newpen, * poldpen;
+	newpen.CreatePen(PS_SOLID, 2, RGB(0, 0, 0));
+	poldpen = pDC->SelectObject(&newpen);
+	pDC->MoveTo(rect.left, 0); //绘制X轴
+	pDC->LineTo(rect.right, 0);
+	pDC->MoveTo(rect.right - 10, 5); //绘制箭头
+	pDC->LineTo(rect.right, 0);
+	pDC->LineTo(rect.right - 10, - 5); 
+	pDC->TextOut(rect.right - 20, 30, _T("x"));//X轴标识字符
+	pDC->MoveTo(0, rect.top); //绘制Y轴
+	pDC->LineTo(0, rect.bottom); 
+	pDC->MoveTo(-5, rect.bottom - 10); //绘制箭头
+	pDC->LineTo(0, rect.bottom);
+	pDC->LineTo(5, rect.bottom - 10);
+	pDC->TextOut(20, rect.bottom - 20, _T("y"));//Y轴标识字符
+	pDC->TextOut(10, -10, _T("O"));//绘制原点O
+	// 添加坐标轴刻度值
+	for (int i = 1; i <= rect.right/10; i++)
+	{
+		int n = 50 * i; //刻度间隔
+		int value = i * 10; //刻度值
+		CString data;
+		data.Format(_T("%d"), value); //正方向
+		pDC->TextOut(n - 10, -10, data);//X轴
+		pDC->MoveTo(n, 0);//刻度
+		pDC->LineTo(n, 5);
+		pDC->TextOut(-30, n + 10, data);//Y轴
+		pDC->MoveTo(0, n);//刻度
+		pDC->LineTo(5, n);
+		data.Format(_T("%d"), -value); //负方向
+		pDC->TextOut(-n - 15, -10, data);//X轴
+		pDC->MoveTo(-n, 0);//刻度
+		pDC->LineTo(-n, 5);
+		pDC->TextOut(-35, -n + 10, data);//Y轴
+		pDC->MoveTo(0, -n);//刻度
+		pDC->LineTo(5, -n);
+	}

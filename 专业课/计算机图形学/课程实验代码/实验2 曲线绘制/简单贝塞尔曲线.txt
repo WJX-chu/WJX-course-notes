@@ -1,0 +1,37 @@
+	//自定坐标系
+	CRect rect;
+	GetClientRect(&rect);
+	pDC->SetMapMode(MM_ANISOTROPIC);//建立新映射模式
+	pDC->SetWindowExt(rect.Width(), rect.Height());//设置窗口范围
+	pDC->SetViewportExt(rect.Width(), -rect.Height());//设置视区范围
+	pDC->SetViewportOrg(rect.Width() / 2, rect.Height() / 2);//设置原点
+	rect.OffsetRect(-rect.Width() / 2, -rect.Height() / 2);//将视区移至客户区中央
+	
+	CPoint P[7];//定义7个点
+	P[0] = CPoint(-500, -150); 
+	P[1] = CPoint(-400, 50); 
+	P[2] = CPoint(-100, 250); 
+	P[3] = CPoint(100, 50); 
+	double k = (P[3].y - P[2].y) / (P[3].x - P[2].x);//求P3P2斜率
+	double x = 200, y = k * (x - P[3].x) + P[3].y;//求P4点坐标
+	P[4] = CPoint(ROUND(x),ROUND(y));//注意需要提前声明ROUND宏
+	P[5] = CPoint(400, -100);
+	P[6] = CPoint(500, 200);
+	CPen penBlack(PS_SOLID, 3,RGB(0,0, 0)); //画笔定义
+	CPen* poldpen = pDC->SelectObject(&penBlack); 
+	CBrush brushBlack(RGB(0, 0, 0));
+	CBrush* poldbrush = pDC->SelectObject(&brushBlack);
+	for (int i = 0; i < 7; i++) {
+		if (i == 0)
+			pDC->MoveTo(P[i]);//设置初始点
+		else
+			pDC -> LineTo(P[i]);
+		pDC->Ellipse(P[i].x - 5, P[i].y - 5, P[i].x + 5, P[i].y + 5);
+	}
+	pDC->SelectObject(poldpen); 
+	CPen NewPen;//创建画笔
+	NewPen.CreatePen(PS_SOLID, 1, RGB(0, 0, 255));//画笔定义
+	poldpen = pDC->SelectObject(&NewPen);
+	pDC->PolyBezier(P, 7);//绘制曲线
+	pDC->SelectObject(poldpen); 
+	pDC->SelectObject(poldbrush);

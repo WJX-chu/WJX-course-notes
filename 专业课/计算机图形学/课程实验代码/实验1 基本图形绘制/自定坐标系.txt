@@ -1,0 +1,8 @@
+//自定坐标系
+CRect rect;
+GetClientRect(rect);
+pDC->SetMapMode(MM_ANISOTROPIC);//建立新映射模式
+pDC->SetWindowExt(rect.Width(), rect.Height());//设置窗口范围
+pDC->SetViewportExt(rect.Width(), -rect.Height());//设置视区范围
+pDC->SetViewportOrg(rect.Width() / 2, rect.Height() / 2);//设置原点
+rect.OffsetRect(-rect.Width() / 2, -rect.Height() / 2);//将视区移至客户区中央

@@ -1,0 +1,22 @@
+//自定坐标系
+CRect rect;
+GetClientRect(rect);
+pDC->SetMapMode(MM_ANISOTROPIC);
+pDC->SetWindowExt(rect.Width(), rect.Height());
+pDC->SetViewportExt(rect.Width(), -rect.Height());
+pDC->SetViewportOrg(rect.Width() / 2, rect.Height() / 2);
+rect.OffsetRect(-rect.Width() / 2, -rect.Height() / 2);
+	
+	srand((unsigned)time(NULL));//初始化随机数种子
+	int n = 100;//规定100个像素为生成范围
+	CPoint P0(100, 100), P1;//定义起点P0与用于遍历的点P1
+	for (int x = 0; x < n; x++)//遍历x轴规定范围
+	{
+		P1.x = P0.x + x;
+		for (int y = 0; y < n; y++)//遍历y轴规定范围
+		{
+			P1.y = P0.y + y;
+			//以随机颜色绘制P1
+			pDC->SetPixel(P1, RGB(rand() % 255, rand() % 255, rand() % 255));
+		}
+	}

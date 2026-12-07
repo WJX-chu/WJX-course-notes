@@ -1,0 +1,26 @@
+	//自定坐标系
+	CRect rect;
+	GetClientRect(rect);
+	pDC->SetMapMode(MM_ANISOTROPIC);
+	pDC->SetWindowExt(rect.Width(), rect.Height());
+	pDC->SetViewportExt(rect.Width(), -rect.Height());
+	pDC->SetViewportOrg(rect.Width() / 2, rect.Height() / 2);
+	rect.OffsetRect(-rect.Width() / 2, -rect.Height() / 2);
+
+	srand((unsigned)time(NULL));//初始化随机数种子
+	CPen pen, *poldpen;//定义画笔
+	//设置pen线形、线宽、颜色
+	pen.CreatePen(0, 10, RGB(rand() % 255, rand() % 255, rand() % 255));
+	poldpen = pDC->SelectObject(&pen);
+	CBrush NewBrush, *poldbrush;//定义画刷
+	NewBrush.CreateSolidBrush(RGB(rand() % 255, rand() % 255, rand() % 255));
+	poldbrush = pDC->SelectObject(&NewBrush);
+	for (int i = 30; i < 100; i+=10)
+	{
+		rect.DeflateRect(i, i);//将客户区上下左右缩小i个像素
+		pDC->Rectangle(rect);//绘制矩形
+		if (rect.Width() < 200 || rect.Height() < 200)//控制最小矩形的大小
+			break;
+	}
+	pDC->SelectObject(poldpen); 
+	pDC->SelectObject(poldbrush);

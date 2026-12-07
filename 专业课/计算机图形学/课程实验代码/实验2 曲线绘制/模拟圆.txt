@@ -1,0 +1,47 @@
+//自定坐标系
+CRect rect;
+GetClientRect(&rect);
+pDC->SetMapMode(MM_ANISOTROPIC);//建立新映射模式
+pDC->SetWindowExt(rect.Width(), rect.Height());//设置窗口范围
+pDC->SetViewportExt(rect.Width(), -rect.Height());//设置视区范围
+pDC->SetViewportOrg(rect.Width() / 2, rect.Height() / 2);//设置原点
+rect.OffsetRect(-rect.Width() / 2, -rect.Height() / 2);//将视区移至客户区中央
+
+const double m = 4 * (sqrt(2) - 1) / 3;//魔术常数
+double r = 300, c = m * r;
+CPoint P[13];//定义13个点
+P[0].x = 0, P[0].y = ROUND(r);
+P[1].x = ROUND(c), P[1].y = ROUND(r);
+P[2].x = ROUND(r), P[2].y = ROUND(c);
+P[3].x = ROUND(r), P[3].y = 0;
+P[4].x = ROUND(r), P[4].y = ROUND(-c);
+P[5].x = ROUND(c), P[5].y = ROUND(-r);
+P[6].x = 0, P[6].y = ROUND(-r);
+P[7].x = ROUND(-c), P[7].y = ROUND(-r);
+P[8].x = ROUND(-r), P[8].y = ROUND(-c);
+P[9].x = ROUND(-r), P[9].y = 0;
+P[10].x = ROUND(-r), P[10].y = ROUND(c);
+P[11].x = ROUND(-c), P[11].y = ROUND(r);
+P[12].x = 0, P[12].y = ROUND(r);
+CPen NewPen, * poldpen;//定义新画笔
+NewPen.CreatePen(PS_SOLID, 5, RGB(0, 0, 255));
+poldpen = pDC->SelectObject(&NewPen);
+pDC->PolyBezier(P, 13);//绘制曲线
+pDC->SelectObject(poldpen);//恢复画笔
+NewPen.DeleteObject();//释放画笔
+NewPen.CreatePen(PS_SOLID, 3, RGB(0, 0, 0));
+poldpen = pDC->SelectObject(&NewPen);
+//绘制多边形
+for (int i = 0; i < 13; i++) {
+	if (0 == i)
+		pDC->MoveTo(P[i]); 
+	else
+		pDC->LineTo(P[i]);
+}
+//使用Ellipse函数绘制圆形，对比绘制结果差异
+pDC->SelectObject(poldpen);//恢复画笔
+NewPen.DeleteObject();
+NewPen.CreatePen(PS_SOLID, 2, RGB(255, 0, 0));
+poldpen = pDC->SelectObject(&NewPen);
+pDC->MoveTo(0, 0);
+pDC->Ellipse(-r, r, r, -r);
