@@ -69,7 +69,7 @@
 ---
 
 <details>
-<summary><b><font size="3">更新日志</font></b></summary>
+<summary><b>更新日志</font></b></summary>
   
 #### 2026年12月8日
 基本完成了专业课资料，查漏补缺中...
