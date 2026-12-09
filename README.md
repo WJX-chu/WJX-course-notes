@@ -13,7 +13,7 @@
 
 后续更新：学校周边饭店、小摊推荐与避雷？学业心得分享？
 
-可以在这里留言或者反馈问题（腾讯文档）：[一个留言板](https://docs.qq.com/sheet/DZk1XbVVTQ09veW9B?tab=BB08J2)
+可以在这里留言或者反馈问题（腾讯文档）：<a href="https://docs.qq.com/sheet/DZk1XbVVTQ09veW9B?tab=BB08J2" target="_blank">一个留言板</a>
 
 ## 下载方法
 
@@ -111,6 +111,6 @@
 
 真的会有人会看到这里吗，好感动。
 
-[点击打赏主包](https://afdian.com/a/WJX_CHU?tab=sponsor&utm_source=copylink&utm_medium=link)
+<a href="https://afdian.com/a/WJX_CHU?tab=sponsor&utm_source=copylink&utm_medium=link" target="_blank">点击打赏主包</a>
 
 注意：纯公益赞助，没有任何权益
