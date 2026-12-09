@@ -107,8 +107,8 @@
 
 ## 打赏
 
-真的会有人会看到这里吧，好感动。
+真的会有人会看到这里吗，好感动。
 
 [点击打赏主包](https://afdian.com/a/WJX_CHU?tab=sponsor&utm_source=copylink&utm_medium=link)
 
-注意：赞助纯公益，没有任何权益
+注意：纯公益赞助，没有任何权益
