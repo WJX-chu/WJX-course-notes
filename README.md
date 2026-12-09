@@ -104,3 +104,11 @@
 <img width="5613" height="3969" alt="2" src="https://github.com/user-attachments/assets/40fb82dc-56dc-4dfe-bc19-d51a8def992d" />
 <img width="5613" height="3969" alt="3" src="https://github.com/user-attachments/assets/e39fdbf9-a3d4-4996-a910-0d853852e7e1" />
 <img width="5613" height="2431" alt="4" src="https://github.com/user-attachments/assets/ce02de39-d552-401e-b8de-1579be7b526b" />
+
+## 打赏
+
+真的会有人会看到这里吧，好感动。
+
+[点击打赏主包](https://afdian.com/a/WJX_CHU?tab=sponsor&utm_source=copylink&utm_medium=link)
+
+注意：赞助纯公益，没有任何权益
