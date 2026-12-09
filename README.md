@@ -13,7 +13,7 @@
 
 后续更新：学校周边饭店、小摊推荐与避雷？学业心得分享？
 
-可以在这里留言或者反馈问题（腾讯文档）：<a href="https://docs.qq.com/sheet/DZk1XbVVTQ09veW9B?tab=BB08J2" target="_blank">一个留言板</a>
+可以在这里留言或者反馈问题：<a href="https://docs.qq.com/sheet/DZk1XbVVTQ09veW9B?tab=BB08J2" target="_blank">一个留言板</a>
 
 ## 下载方法
 
